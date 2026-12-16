@@ -3,6 +3,10 @@ import prismadb from "@/lib/prismadb";
 import { backOff } from "exponential-backoff";
 import Configuration, { ClientOptions, OpenAI } from "openai";
 
+// AI response persistence is optional; public page rendering must not wait on
+// Postgres just to reuse a generated label or description.
+const isAiResponseDbCacheEnabled = () => process.env.AI_RESPONSE_DB_CACHE === "true";
+
 const configuration: ClientOptions = {
   apiKey: process.env.OPENAI_API_KEY,
 };
@@ -20,6 +24,7 @@ async function storeAIResponse(
   componentId: string,
   functionId: string
 ) {
+  if (!isAiResponseDbCacheEnabled()) return;
   //console.log(prompt, response);
   const storedResponse = await prismadb.aIAssist.create({
     data: {
@@ -38,6 +43,7 @@ async function checkForStoredAIResponse(
   functionId: string,
   usePrompt: boolean = true
 ) {
+  if (!isAiResponseDbCacheEnabled()) return [];
   console.log(`checking for stored response for functionId = ${functionId} *** componentId = ${componentId}`)
   let storedResponse: any;
   if (usePrompt) {
@@ -62,6 +68,7 @@ async function checkForStoredAIResponse(
   return storedResponse;
 }
 async function deleteStoredData(tableValueName: string) {
+  if (!isAiResponseDbCacheEnabled()) return;
   const storedResponse = await prismadb.aIAssist.deleteMany({
     where: {
       functionId: tableValueName,
