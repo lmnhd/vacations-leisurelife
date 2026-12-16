@@ -13,9 +13,9 @@ import { BookingProvider } from "./contexts/BookingContext";
 export function RootLayoutClient({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
-  // Public trip offer pages contain no authenticated or booking flows.
-  // Keep them available if the Clerk script is temporarily unreachable.
-  if (pathname?.startsWith("/trip-options/")) {
+  // The public landing page and trip offer pages do not need authentication.
+  // Keep them renderable even if the Clerk script or credentials are unavailable.
+  if (pathname === "/" || pathname?.startsWith("/trip-options/")) {
     return <>{children}</>;
   }
 

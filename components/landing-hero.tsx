@@ -1,6 +1,5 @@
 "use client";
 import TypewriterComponent from "typewriter-effect";
-import { useAuth } from "@clerk/nextjs";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import heroImage from "@/public/passport-2714675_1920.jpg";
@@ -9,7 +8,6 @@ import "@/app/(landing)/landing.css";
 import Image from "next/image";
 
 export const LandingHero = () => {
-  const { isSignedIn } = useAuth();
   return (
     <div
     //className="flex flex-col justify-start space-y-5 font-bold text-center h-[900px] text-white -mt-9 mx-auto "
