@@ -1,6 +1,10 @@
 import { createClient } from "pexels";
 import prismadb from "@/lib/prismadb";
 
+// These rows are only an optimization. Keep the live Pexels request independent
+// of Postgres availability (the production database may be asleep or offline).
+const isPexelsDbCacheEnabled = () => process.env.PEXELS_DB_CACHE === "true";
+
 const examplePhoto = {
   id: 2014422,
   width: 3024,
@@ -97,8 +101,7 @@ export async function shuffleArray(array:any[]){
 function cacheSearchedImages() {}
 async function storeImageData(data: PexelPhotoResource, query: string) {
   try {
-    if (!process.env.DATABASE_URL) {
-      console.warn('DATABASE_URL not configured, skipping image storage');
+    if (!isPexelsDbCacheEnabled()) {
       return;
     }
     await prismadb.pexelPhotoResource.create({
@@ -128,8 +131,7 @@ async function storeImageData(data: PexelPhotoResource, query: string) {
 }
 async function checkForStoredImages(query: string) {
   try {
-    if (!process.env.DATABASE_URL) {
-      console.warn('DATABASE_URL not configured, skipping database lookup');
+    if (!isPexelsDbCacheEnabled()) {
       return [];
     }
     const storedImages = await prismadb.pexelPhotoResource.findMany({
@@ -145,8 +147,7 @@ async function checkForStoredImages(query: string) {
 }
 async function checkForStoredImage(original: string) {
   try {
-    if (!process.env.DATABASE_URL) {
-      console.warn('DATABASE_URL not configured, skipping database lookup');
+    if (!isPexelsDbCacheEnabled()) {
       return [];
     }
     const storedImages = await prismadb.pexelPhotoResource.findMany({
@@ -224,15 +225,14 @@ export default async (
     })
     .then((photos) => {
       photoResults = photos;
-      photoResults.photos.forEach(async (photo:PexelPhotoResource) => {
-        const storedImages = await checkForStoredImage(photo.src.original);
-        if (storedImages.length > 0) {
-          console.log("image already stored");
-        } else {
-          await storeImageData(photo, query);
-        }
-        
-      })
+      if (isPexelsDbCacheEnabled()) {
+        photoResults.photos.forEach(async (photo:PexelPhotoResource) => {
+          const storedImages = await checkForStoredImage(photo.src.original);
+          if (storedImages.length === 0) {
+            await storeImageData(photo, query);
+          }
+        });
+      }
     })
     .catch((err) => console.log(err));
   console.log(photoResults.photos.length + " images retrieved");
