@@ -58,7 +58,7 @@ NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/
 NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/
 
 # Database
-DATABASE_URL=your_database_connection_string
+AWS_REGION=us-east-1
 
 # Add other API keys as needed
 OPENAI_API_KEY=your_key

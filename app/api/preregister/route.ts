@@ -1,58 +1,25 @@
-import prismadb from "@/lib/prismadb";
 import { NextResponse } from "next/server";
+
+import { saveLead } from "@/lib/leads/lead-store";
+import { sendAdminPushNotification } from "@/lib/pushover";
 
 export async function POST(req: Request) {
   try {
-    // const { userId } = auth();
-    const body = await req.json();
-    //const { data } = body;
-    console.log(body);
+    const body: unknown = await req.json();
+    const payload = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
 
-    
-    const response = await prismadb.preRegisterForm.create({
-      data: {
-        tripName: "School Daze Cruise",
-        partyName: body.partyName,
-        numCabins: body.cabinsInParty,
-        cabins: {
-           create: body.cabins.map((cabin:any) => {
-            return {
-                
-                cabinType: cabin.cabinType,
-                numPassengers: cabin.numPassengers,
-                passengers: {
-                    create: cabin.passengers.map((passenger:any) => {
-                      return {
-                        paxType: passenger.paxType,
-                        firstName: passenger.firstName,
-                        middleName: '',
-                        lastName: passenger.lastName,
-                        gender: passenger.gender,
-                        dob: passenger.dob,
-                        age: 0,
-                        email: passenger.email,
-                        phone: passenger.phone,
-                        school: passenger.school,
-                        city: passenger.city,
-                        state: passenger.state,
-                        country: 'US',
-                        zip: passenger.zip,
-                        address: '',
-                        contactMethod: passenger.method,
-                        loyaltyNum: passenger.loyalty
-                      }
+    const saved = await saveLead("preregister", { tripName: "School Daze Cruise", ...payload });
 
-                    })
-                }
-            }
-           })
-        }
-    }})
-    console.log(response);
+    try {
+      const partyName = typeof payload.partyName === "string" ? payload.partyName : "unknown party";
+      await sendAdminPushNotification(`New School Daze pre-registration: ${partyName}`);
+    } catch (pushError) {
+      console.error("[PREREGISTER_PUSHOVER_ERROR]", pushError);
+    }
 
-    return NextResponse.json(response);
+    return NextResponse.json({ id: saved.leadId, createdAt: saved.createdAt });
   } catch (error) {
-    console.log("[CODE_ERROR]", error);
+    console.error("[PREREGISTER_LEAD_STORE_ERROR]", error);
     return new NextResponse("Internal Server Error", { status: 500 });
   }
 }

@@ -30,7 +30,7 @@ Vacation booking platform with cruise and destination management capabilities.
 |-----------|-----------|-------|
 | Framework | Next.js 14 | |
 | Language | TypeScript | |
-| Database | Prisma (PostgreSQL likely) | |
+| Database | AWS DynamoDB (direct SDK) | Postgres/Prisma removed Dec 2026 |
 | Key Services | OpenAI, Clerk, Stripe | |
 | Deployment | TBD | |
 
@@ -43,7 +43,6 @@ Vacation booking platform with cruise and destination management capabilities.
 - `app/`: Next.js App Router
 - `components/`: UI Components
 - `lib/`: Utilities and Shared Logic
-- `prisma/`: Database Schema
 
 ### Key Components
 
@@ -55,7 +54,7 @@ Vacation booking platform with cruise and destination management capabilities.
 
 ## 5. Data Models
 
-See `prisma/schema.prisma` for definitive source.
+Data access lives in `lib/**` DynamoDB stores (e.g. `lib/cb/deals-system/deals-dynamo-store.ts`, `lib/leads/lead-store.ts`).
 
 ---
 

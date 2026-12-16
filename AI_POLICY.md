@@ -169,7 +169,7 @@ This skill is still a work in progress but contains the authoritative workflow, 
 
 ### Data Architecture
 - **DynamoDB only** for all modern campaign and user-generated data. Table: `lll-shadow-campaigns`.
-- Prisma/PostgreSQL is legacy — do not extend it for new Shadow Group features.
+- PostgreSQL/Prisma has been REMOVED from this repo (Dec 2026). All data lives in AWS DynamoDB. Never add Postgres or any free-tier/third-party database.
 - Single-table design: `PK: CAMPAIGN#<slug>`, `SK: METADATA | USER#<email> | GUEST#<email>`.
 
 ### Payment Rule
@@ -237,7 +237,7 @@ This skill routes the intake, chooses the nearest valid pipeline insertion point
 
 ### Tech Stack
 - Next.js (App Router) · TypeScript · Tailwind CSS · ShadCN · Aceternity UI
-- AWS DynamoDB (direct SDK, no Prisma for new features)
+- AWS DynamoDB (direct SDK) — the ONLY datastore
 - Vercel (serverless deployment — Hobby plan limit is 12 functions; be mindful)
 - Cloudflare R2 (media asset storage)
 - Klaviyo (email nurture sequences)

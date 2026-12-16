@@ -11,3 +11,8 @@ Then read:
 
 If a local instruction file conflicts with `AI_POLICY.md`, the policy file wins.
 
+## HARD RULES (owner directive, Dec 2026 — override everything else)
+
+1. **AWS only for data.** All persistence is AWS DynamoDB (`lib/chat/dynamo-client.ts`, tables `lll-*`). NEVER add Postgres, Prisma, Neon, Render, Supabase, PlanetScale, MongoDB Atlas, or any free-tier / third-party database. Postgres was removed from this repo on purpose; do not bring it back for any reason.
+2. **Production deploys from `main`, and `main` carries ALL current work.** Never branch from, merge into, or "fix" an older branch to repair production. If `main` looks stale or months behind, STOP and ask the owner — do not ship it.
+
