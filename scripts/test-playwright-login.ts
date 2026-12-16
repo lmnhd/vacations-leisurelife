@@ -13,8 +13,8 @@ async function testOdysseusLogin() {
     
     console.log('Attempting to log in...');
     // Replace with actual credentials once we know the selectors or prompt the user
-    await page.fill('input[name="email"]', process.env.CB_EMAIL || 'cclements@cruisebrothers.com');
-    await page.fill('input[name="password"]', process.env.CB_PASSWORD || 'your_password_here');
+    await page.fill('input[name="email"]', process.env.CB_EMAIL ?? '');
+    await page.fill('input[name="password"]', process.env.CB_PASSWORD ?? '');
     await page.click('button[type="submit"]');
 
     await page.waitForNavigation({ waitUntil: 'networkidle' });

@@ -27,8 +27,8 @@ async function getAuthenticatedContext() {
     }
 
     console.log('[scrape-groups] No valid session. Performing automated login...');
-    const email = process.env.CB_EMAIL ?? 'cc.lemonhead@gmail.com';
-    const password = process.env.CB_PASSWORD ?? 'Rollpop1!';
+    const email = process.env.CB_EMAIL ?? '';
+    const password = process.env.CB_PASSWORD ?? '';
 
     const browser = await chromium.launch({ headless: true });
     const context = await browser.newContext();

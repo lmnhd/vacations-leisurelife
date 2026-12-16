@@ -124,7 +124,7 @@ async function performCreate(page: Page, data: CruiseGroupData): Promise<CruiseG
         // Agent details (pulling from environment or defaults)
         await page.fill('input#field145657431-first', process.env.AGENT_FIRST_NAME || 'CC');
         await page.fill('input#field145657431-last', process.env.AGENT_LAST_NAME || 'Lemonhead');
-        await page.fill('input#field145657831', process.env.CB_EMAIL || 'cc.lemonhead@gmail.com');
+        await page.fill('input#field145657831', process.env.CB_EMAIL ?? '');
 
         console.log('[cruise-groups-manager] Form filled. (DRY RUN - Submission disabled for safety)');
         // In a real environment: await page.locator('button#fsSubmitButton5311126').click();

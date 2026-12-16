@@ -11,8 +11,8 @@ import { chromium } from 'playwright';
 import * as fs from 'fs';
 import * as path from 'path';
 
-const CB_EMAIL = process.env.CB_EMAIL || 'cc.lemonhead@gmail.com';
-const CB_PASSWORD = process.env.CB_PASSWORD || 'Rollpop1!';
+const CB_EMAIL = process.env.CB_EMAIL ?? '';
+const CB_PASSWORD = process.env.CB_PASSWORD ?? '';
 
 const OUT_DIR = path.join(process.cwd(), 'scripts', 'cb-groups-recon');
 

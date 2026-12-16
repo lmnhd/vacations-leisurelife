@@ -6,8 +6,8 @@ const CB_BASE_URL = 'https://www.cbagenttools.com';
 const STATE_FILE = path.join(process.cwd(), '.playwright-state.json');
 
 async function getAuthenticatedContext() {
-    const email = process.env.CB_EMAIL ?? 'cc.lemonhead@gmail.com';
-    const password = process.env.CB_PASSWORD ?? 'Rollpop1!';
+    const email = process.env.CB_EMAIL ?? '';
+    const password = process.env.CB_PASSWORD ?? '';
 
     const hasExistingSession = existsSync(STATE_FILE);
 
