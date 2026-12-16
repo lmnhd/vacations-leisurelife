@@ -1,5 +1,4 @@
 "use client";
-import TypewriterComponent from "typewriter-effect";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import "@/app/(landing)/landing.css";
@@ -28,42 +27,31 @@ export const LandingHero = ({ hasDeals = false }: { hasDeals?: boolean }) => {
           className="overlay"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.78) 100%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 22%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.82) 100%)",
           }}
         />
 
         {/* Hero content */}
         <div className="inner-content">
           <div className="flex flex-col items-center justify-end w-full h-full pb-10 md:pb-16 px-4 space-y-4 md:space-y-6 text-center z-50">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white drop-shadow-lg">
-              Your source for finding
+            <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.3em] text-sky-200">
+              Luxury · Themed · Group cruises
+            </p>
+
+            {/* Static, always-complete headline (the old typewriter left the
+                second line blank for part of every cycle). Fixed yellow→blue
+                gradient is theme-independent. */}
+            <h1 className="max-w-4xl text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight text-white drop-shadow-lg">
+              Your next cruise,{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-sky-400">
+                handled by experts.
+              </span>
             </h1>
 
-            {/* Fixed yellow→blue gradient (theme-independent). Was
-                from-primary-foreground/to-primary, but those CSS vars flip to
-                near-black/near-white in dark mode, washing the text out gray. */}
-            <div className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-sky-500 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold z-[80] drop-shadow-lg">
-              <TypewriterComponent
-                options={{
-                  strings: [
-                    "Cruise Deals",
-                    "Travel Packages",
-                    "Themed Cruises",
-                    "Group Travel",
-                    "Unique Destinations",
-                    "Luxury Cruises",
-                  ],
-                  autoStart: true,
-                  loop: true,
-                  delay: 20,
-                  deleteSpeed: 50,
-                }}
-              />
-            </div>
-
-            <p className="text-sm md:text-xl text-zinc-100 max-w-xl">
-              Leisure Life Vacations is a full service travel agency that
-              specializes in luxury cruises.
+            <p className="text-base md:text-xl text-zinc-100 max-w-2xl">
+              Leisure Life Vacations is a full-service travel agency specializing in
+              luxury, themed and group cruises — we find the sailing, the price and
+              the perks, so you just show up.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">

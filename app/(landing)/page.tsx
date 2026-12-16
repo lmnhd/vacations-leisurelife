@@ -2,7 +2,7 @@ import { LandingContent } from "@/components/landing-content";
 import { LandingHero } from "@/components/landing-hero";
 import { LandingNavbar } from "@/components/landing-navbar";
 import { LandingValueProps } from "@/components/landing-value-props";
-import { LandingFooter } from "@/components/landing-footer";
+import { LandingExplore } from "@/components/landing-explore";
 import { getPublicDealTiles } from "@/lib/cb/deals-system/public-deals";
 export const dynamic = 'force-dynamic'
 
@@ -17,10 +17,12 @@ export default async function LandingPage(){
 
         <LandingHero hasDeals={hasDeals} />
         <LandingValueProps />
+        {/* Nav "Deals"/"Specials" anchor here. Live deals when there are any;
+            otherwise the destination/advisor section, so this is never empty. */}
         <div id="deals" className="scroll-mt-20">
-          <LandingContent/>
+          {hasDeals ? <LandingContent /> : <LandingExplore />}
         </div>
-        <LandingFooter />
+        {/* Single footer: the layout's CampaignTrustFooter (legal + contact). */}
     </div>
     )
 }
